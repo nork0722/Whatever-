@@ -1,0 +1,85 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ruthless Mentor — Calorie Reality Check</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#94a3b8;--accent:#ff6b6b;--glass:rgba(255,255,255,0.03)}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial; background:linear-gradient(180deg,#071026 0%, #0b1a2a 100%);color:#e6eef8}
+    .wrap{max-width:900px;margin:40px auto;padding:28px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border-radius:12px;box-shadow:0 10px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    h1{font-size:20px;margin:0;color:#fff}
+    p.lead{margin:10px 0 20px;color:var(--muted)}
+    .card{background:var(--glass);padding:18px;border-radius:10px;margin-bottom:12px;border:1px solid rgba(255,255,255,0.02)}
+    .strong{color:#fff;font-weight:700}
+    ul{margin:10px 0 0 20px}
+    li{margin:8px 0}
+    .callout{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,rgba(255,107,107,0.08),rgba(255,107,107,0.03));border:1px solid rgba(255,107,107,0.07);color:#ffdede}
+    .btns{display:flex;gap:10px;align-items:center;margin-top:14px}
+    button{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px 12px;border-radius:9px;color:#e6eef8;cursor:pointer}
+    button.primary{background:linear-gradient(90deg,#ff7b7b,#ff4b4b);border:none}
+    footer{margin-top:20px;color:var(--muted);font-size:13px}
+    pre{white-space:pre-wrap;word-wrap:break-word}
+    @media (max-width:520px){.wrap{margin:18px;padding:18px}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div>
+        <h1>Ruthless Mentor — Calorie Reality Check</h1>
+        <p class="lead">19 yrs / 50 kg — blunt, direct advice about calories, training and outcomes.</p>
+      </div>
+      <div class="callout">No fluff. Brutally honest.</div>
+    </header><section class="card">
+  <pre><span class="strong">19 yrs / 50 kg</span> → You’re underweight unless you’re very short (below ~160 cm).
+
+<span class="strong">Moderately work out</span> → Your body is demanding extra energy for recovery and growth.
+
+<span class="strong">2,000 cals/day</span> → That’s maintenance (maybe even a deficit) for someone your age who trains. </pre> </section>
+
+<section class="card">
+  <h3 style="margin-top:0">What will happen if you keep this up:</h3>
+  <ul>
+    <li><strong>Weight won’t go up</strong> – You’ll stall. At 50kg, that’s already light. If you’re aiming for muscle, you won’t have enough calories for growth.</li>
+    <li><strong>Workouts will plateau</strong> – You’ll lack fuel for strength gains. Progress will be painfully slow or flat-out nonexistent.</li>
+    <li><strong>Possible strength loss</strong> – If you’re in a deficit without realizing, you’ll start looking more wiry than muscular.</li>
+    <li><strong>Recovery sucks</strong> – You’ll feel drained, get sore longer, maybe even risk injury.</li>
+    <li><strong>Hormones can take a hit</strong> – Chronically under-eating in your late teens screws with testosterone and energy.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <p class="strong">If you’re trying to bulk up, 2k is trash.</p>
+  <p>Start at <strong>2,300–2,600 kcal</strong> to begin moving the needle (even more if you’re very active). If you’re trying to cut, you’re already light – there’s no meaningful fat to lose.</p>
+
+  <div class="btns">
+    <button class="primary" id="downloadBtn">Download this HTML</button>
+    <button id="copyBtn">Copy raw text</button>
+  </div>
+</section>
+
+<footer>
+  👉 So the real question: are you aiming to <strong>gain muscle</strong>, <strong>lose fat</strong>, or just <strong>maintain</strong>? (Answer in one word.)
+</footer>
+
+  </main>  <script>
+    // Download the current document as an HTML file
+    document.getElementById('downloadBtn').addEventListener('click', function(){
+      const blob = new Blob([document.documentElement.outerHTML], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'ruthless_mentor_calorie_advice.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    // Copy raw text (the mentor message) to clipboard
+    document.getElementById('copyBtn').addEventListener('click', async function(){
+      const text = `19 yrs / 50 kg → You’re underweight unless you’re very short (below ~160 cm).\n\nModerately work out → Your body is demanding extra energy for recovery and growth.\n\n2,000 cals/day → That’s maintenance (maybe even a deficit) for someone your age who trains.\n\nWhat will happen if you keep this up:\n\n1. Weight won’t go up – You’ll stall. At 50kg, that’s already light. If you’re aiming for muscle, you won’t have enough calories for growth.\n\n2. Workouts will plateau – You’ll lack fuel for strength gains. Progress will be painfully slow or flat-out nonexistent.\n\n3. Possible strength loss – If you’re in a deficit without realizing, you’ll start looking more wiry than muscular.\n\n4. Recovery sucks – You’ll feel drained, get sore longer, maybe even risk injury.\n\n5. Hormones can take a hit – Chronically under-eating in your late teens screws with testosterone and energy.\n\nIf you’re trying to bulk up, 2k is trash. You need at least 2.3–2.6k cals to start moving the needle (even more if you’re active). If you’re trying to cut, you’re already light – there’s no fat to lose.\n\n👉 So the real question: are you aiming to gain muscle, lose fat, or just maintain?`;
+      try{await navigator.clipboard.writeText(text); alert('Raw text copied to clipboard.');}catch(e){alert('Could not copy automatically — select and copy manually.');}
+    });
+  </script></body>
+</html>
